@@ -80,8 +80,8 @@ dotnet test
 **Pré-requisitos:** [.NET 6 SDK](https://dotnet.microsoft.com/download/dotnet/6.0) e uma conta do **Azure Storage** (ou o emulador **Azurite**). Os testes de `AzureRepository` acessam o storage de verdade e exigem a variável abaixo.
 
 ```bash
-git clone https://github.com/manu4566/-DTI-Projeto-de-Estudo-DDD.git
-cd -DTI-Projeto-de-Estudo-DDD
+git clone https://github.com/manu4566/-dotnet-ddd-vendas-api.git dotnet-ddd-vendas-api
+cd dotnet-ddd-vendas-api
 
 dotnet restore
 dotnet run --project Modelo.Host
