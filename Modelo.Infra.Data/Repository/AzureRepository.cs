@@ -7,12 +7,25 @@ namespace Modelo.Infra.Data.Repository
 {
     public class AzureRepository : IAzureRepository
     {
-        private readonly string storegeConnectionString = "DefaultEndpointsProtocol=https;AccountName=manudemostorage01;AccountKey=Y3iCc3DTyw2pOwNy6Nukijc/WRCdXMSxBuO1zpGYwHzInqQzimbY8W1pG50Z4M8u2JLM1GsRp+H2+AStcgk+PQ==;EndpointSuffix=core.windows.net";
+        private const string NomeVariavelConexao = "AZURE_STORAGE_CONNECTION_STRING";
               
+        private static string ObterConnectionString()
+        {
+            var connectionString = Environment.GetEnvironmentVariable(NomeVariavelConexao);
+
+            if (string.IsNullOrWhiteSpace(connectionString))
+            {
+                throw new InvalidOperationException(
+                    $"Defina a variável de ambiente {NomeVariavelConexao} com a connection string do Azure Storage.");
+            }
+
+            return connectionString;
+        }
+
         public CloudTable ObterTabela(string nomeTabela)
         {
             CloudStorageAccount storageAccount;
-            storageAccount = CloudStorageAccount.Parse(storegeConnectionString);
+            storageAccount = CloudStorageAccount.Parse(ObterConnectionString());
 
             CloudTableClient tableClient =  storageAccount.CreateCloudTableClient();
             CloudTable table = tableClient.GetTableReference(nomeTabela);

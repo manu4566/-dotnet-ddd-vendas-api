@@ -77,7 +77,7 @@ dotnet test
 
 ## Como executar
 
-**Pré-requisitos:** [.NET 6 SDK](https://dotnet.microsoft.com/download/dotnet/6.0) e uma conta do **Azure Storage** (ou o emulador **Azurite**).
+**Pré-requisitos:** [.NET 6 SDK](https://dotnet.microsoft.com/download/dotnet/6.0) e uma conta do **Azure Storage** (ou o emulador **Azurite**). Os testes de `AzureRepository` acessam o storage de verdade e exigem a variável abaixo.
 
 ```bash
 git clone https://github.com/manu4566/-DTI-Projeto-de-Estudo-DDD.git
@@ -89,7 +89,17 @@ dotnet run --project Modelo.Host
 
 A API sobe em `https://localhost:7056` (ou `http://localhost:5056`).
 
-> **Atenção:** a connection string do Azure Storage precisa ser configurada no ambiente (veja `Modelo.Infra.Data/Repository/AzureRepository.cs`). Nunca versione chaves de acesso no repositório.
+> **Configuração do Azure:** a connection string é lida da variável de ambiente `AZURE_STORAGE_CONNECTION_STRING`. Nunca versione chaves de acesso no repositório.
+
+```bash
+# PowerShell
+$env:AZURE_STORAGE_CONNECTION_STRING = "<sua-connection-string>"
+
+# Bash
+export AZURE_STORAGE_CONNECTION_STRING="<sua-connection-string>"
+```
+
+Para desenvolvimento local, também funciona com o emulador Azurite: `UseDevelopmentStorage=true`.
 
 ---
 
@@ -104,7 +114,7 @@ A API sobe em `https://localhost:7056` (ou `http://localhost:5056`).
 
 ## Status
 
-Projeto de **estudo**, focado em arquitetura e testes. Melhorias que ainda faria: mover a configuração do Azure para `appsettings`/variáveis de ambiente, adicionar Swagger e padronizar o tratamento de erros.
+Projeto de **estudo**, focado em arquitetura e testes. Melhorias que ainda faria: usar `IConfiguration`/Options pattern na configuração do Azure, adicionar Swagger e padronizar o tratamento de erros.
 
 ---
 
